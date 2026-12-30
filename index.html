@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Formulir surat pengaduan</title>
+<meta name="description" content="Isi data, lihat suratnya, lalu unduh PDF Surat Pengaduan perselisihan hubungan industrial.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Tinos:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191712);--ink:light-dark(#1c1a14,#f3efe4);--soft:light-dark(#5d584b,#bdb6a4);--map:light-dark(#f7c93e,#3d3210);--line:light-dark(#8d8776,#7d7663);--field:light-dark(#fff,#25221a);--pen:light-dark(#1d3fbb,#9db4ff);--onpen:light-dark(#fff,#10183a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(32px,6vw,44px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h2{font-size:21px;line-height:1.2;margin:0 0 14px}
+p{margin:0;max-width:66ch}a{color:var(--pen)}
+button,.btn{font:600 16px/1.2 "Libre Franklin",system-ui,sans-serif;min-height:46px;padding:10px 18px;border-radius:6px;border:1.5px solid var(--pen);background:transparent;color:var(--pen);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.main{background:var(--pen);color:var(--onpen)}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--map);padding:32px max(16px,5vw) 28px}
+header div{max-width:1240px;margin:auto}
+</style>
+<header><div><h1>Surat pengaduan ke Disnaker</h1>
+<p>Isi datanya, suratnya langsung terbentuk. Kolom yang dikosongkan tetap berupa titik-titik, jadi bisa ditulis tangan setelah dicetak.</p></div></header>
+
+<style>
+main{max-width:1240px;margin:auto;padding:28px max(16px,2vw) 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#surat{position:sticky;top:16px;align-self:start}}
+fieldset{border:0;padding:0;margin:0 0 34px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
+legend{font-size:21px;font-weight:700;padding:0;margin-bottom:14px}
+label{display:block;font-weight:600;font-size:15px;grid-column:1/-1}
+label.h{grid-column:auto}
+input,select,textarea{display:block;width:100%;margin-top:6px;min-height:46px;padding:10px 12px;font:400 16px/1.4 "Libre Franklin",system-ui,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:6px}
+textarea{resize:vertical;min-height:72px}
+small{display:block;font-weight:400;font-size:14px;color:var(--soft);margin-top:4px}
+fieldset>small{grid-column:1/-1;margin:-8px 0 0}
+</style>
+<main>
+<form id="f" autocomplete="off">
+<fieldset><legend>Data diri</legend>
+<label>Nama lengkap<input id="nama"><small>Samakan dengan KTP.</small></label>
+<label class="h">Jenis kelamin<select id="jk"><option value="">Pilih</option><option>Laki-laki</option><option>Perempuan</option></select></label>
+<label class="h">Status<select id="status"><option value="">Pilih</option><option>Kawin</option><option>Duda</option><option>Janda</option><option>Belum Kawin</option></select></label>
+<label class="h">Tempat lahir<input id="tempat"></label>
+<label class="h">Tanggal lahir<input id="lahir" type="date"></label>
+<label class="h">Jumlah istri/suami<input id="pasangan" inputmode="numeric" maxlength="2"></label>
+<label class="h">Jumlah anak<input id="anak" inputmode="numeric" maxlength="2"></label>
+<label>Alamat pekerja<textarea id="alamat" rows="2"></textarea></label>
+<label>No. HP<input id="hp" type="tel"></label>
+</fieldset>
+<fieldset><legend>Data pekerjaan</legend>
+<label>Nama perusahaan<input id="pt"></label>
+<label>Alamat perusahaan<textarea id="ptalamat" rows="2"></textarea></label>
+<label>No. telepon perusahaan<input id="pttelp" type="tel"></label>
+<label>Unit kerja SP/SB<input id="sp"><small>Serikat pekerja/serikat buruh. Isi tanda “-” bila tidak menjadi anggota.</small></label>
+<label>Keahlian/jabatan/bagian<input id="jabatan"></label>
+<label>Gaji/upah terakhir (Rp per bulan)<input id="gaji" inputmode="numeric" placeholder="Angka saja"></label>
+<label class="h">Masa kerja, tahun<input id="thn" inputmode="numeric" maxlength="2"></label>
+<label class="h">Masa kerja, bulan<input id="bln" inputmode="numeric" maxlength="2"></label>
+</fieldset>
+<fieldset><legend>Sebab perselisihan</legend>
+<small>Satu pokok masalah per kolom: apa yang terjadi, kapan, dan berapa nilainya. Tulis hanya yang bisa Anda buktikan.</small>
+<label>Sebab 1<textarea id="s1" rows="2" placeholder="Contoh: Upah bulan … belum dibayar sebesar Rp …"></textarea></label>
+<label>Sebab 2<textarea id="s2" rows="2"></textarea></label>
+<label>Sebab 3<textarea id="s3" rows="2"></textarea></label>
+<label>Sebab 4<textarea id="s4" rows="2"></textarea></label>
+</fieldset>
+<fieldset><legend>Tanggal surat</legend>
+<label>Banyuwangi, tanggal<input id="tgl" type="date"><small>Kosongkan bila ingin ditulis tangan saat menyerahkan.</small></label>
+</fieldset>
+<button type="button" id="hapus">Hapus semua isian</button>
+<small>Isian tidak dikirim ke server mana pun, hanya tersimpan di browser perangkat ini. Hapus bila perangkatnya dipakai bersama.</small>
+</form>
+
+<style>
+#surat svg{display:block;width:100%;height:auto;background:#fff;box-shadow:0 0 0 1px #0003,0 6px 22px #0003;margin-bottom:14px}
+#surat text{font-family:Tinos,"Times New Roman",serif;fill:#000;white-space:pre}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 10px}
+#sisa,#msg{font-size:15px;color:var(--soft)}#msg{min-height:1.5em;color:var(--ink);font-weight:600}
+</style>
+<section id="surat"><h2>Surat Anda</h2>
+<div id="lembar"></div>
+<div class="act"><button class="main" id="pdf">Unduh PDF</button><button id="salin">Salin teks</button></div>
+<p id="msg" role="status"></p><p id="sisa"></p>
+</section>
+</main>
+
+<style>
+.cek{background:var(--map);padding:32px max(16px,5vw) 104px}.cek>div{max-width:1240px;margin:auto}
+.cek ul{margin:0;padding-left:20px;max-width:70ch}.cek li{margin-bottom:10px}
+.cek a{color:inherit}
+.bar{position:fixed;inset:auto 0 0;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+.bar>*{flex:1}
+@media(min-width:900px){.bar{display:none}.cek{padding-bottom:40px}}
+</style>
+<section class="cek"><div><h2>Sebelum diserahkan</h2><ul>
+<li><b>Lampirkan bukti perundingan bipartit</b>, yaitu perundingan langsung antara pekerja dan perusahaan, misalnya risalah atau surat permintaan berunding. Tanpa bukti ini berkas dikembalikan dan harus dilengkapi paling lambat 7 hari kerja sejak pengembalian diterima (UU 2/2004 Pasal 4).</li>
+<li>Bipartit dianggap gagal bila salah satu pihak menolak berunding, atau tidak ada kesepakatan dalam 30 hari kerja (Pasal 3).</li>
+<li>Tanda tangani setelah dicetak, dan simpan satu salinan. Tanyakan ke dinas apakah ada berkas lain yang diminta.</li></ul>
+<p><a href="https://jdih.patikab.go.id/asset/files/2_TH_2004_PENYELESAIAN_PERSELISIHAN_HUBUNGAN_INDUSTRIAL.pdf">Baca teks UU 2/2004</a></p><p style="margin-top:18px">Alat bantu tidak resmi, bukan situs Dinas Tenaga Kerja. Periksa kembali isi dan alamat tujuan surat sebelum diserahkan.</p></div></section>
+<nav class="bar"><a class="btn" href="#surat">Lihat surat</a><button class="main" id="pdf2">Unduh PDF</button></nav>
+
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous"></script>
+<script>window.jspdf||document.write('<script src="https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js" integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous"><\/script>')</script>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='surat-pengaduan-v1';
+const ids=[...document.querySelectorAll('#f input,#f select,#f textarea')].map(e=>e.id);
+const wajib={nama:'nama',jk:'jenis kelamin',tempat:'tempat lahir',lahir:'tanggal lahir',status:'status',alamat:'alamat',hp:'no. HP',pt:'nama perusahaan',ptalamat:'alamat perusahaan',jabatan:'jabatan',gaji:'gaji',s1:'sebab perselisihan'};
+const BLN='Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember'.split(' ');
+const tgl=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s);return m?+m[3]+' '+BLN[m[2]-1]+' '+m[1]:''};
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const SZ=11.5,MM=.352778;
+const J=window.jspdf&&window.jspdf.jsPDF,doc0=J&&new J({unit:'mm',format:'a4'});
+const cx=document.createElement('canvas').getContext('2d');
+const lebar=s=>{if(doc0){doc0.setFont('times','normal').setFontSize(SZ);return doc0.getTextWidth(s)}cx.font='100px Tinos,"Times New Roman",serif';return cx.measureText(s).width/100*SZ*MM};
+const data=()=>Object.fromEntries(ids.map(i=>[i,$(i).value]));
+const bersih=s=>s.replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[^\x20-\x7e\xa0-\xff–—…\n]/g,'').replace(/\s+/g,' ').trim();
+const angka=s=>s.replace(/\D/g,'');
+function isi(d){const v={};for(const k in d)v[k]=bersih(d[k]);
+  const g=angka(v.gaji);v.gaji=g?'Rp '+g.replace(/\B(?=(\d{3})+$)/g,'.'):'';
+  v.ttl=[v.tempat,tgl(v.lahir)].filter(Boolean).join(', ');v.tgl=tgl(v.tgl);
+  for(const k of['pasangan','anak','thn','bln'])v[k]=angka(v[k]);return v}
+function pecah(s,w){const out=[];let l='';for(let k of s.split(' ')){
+  while(lebar(k)>w){let n=k.length;while(lebar(k.slice(0,n))>w)n--;if(l){out.push(l);l=''}out.push(k.slice(0,n));k=k.slice(n)}
+  const t=l?l+' '+k:k;if(lebar(t)>w){out.push(l);l=k}else l=t}
+  if(l)out.push(l);return out}
+function susun(v){for(const h of[6.6,6.1,5.6]){const p=tata(v,h);if(p.length<2)return p}return tata(v,6.6)}
+function tata(v,H){
+  const P=[[]];let y=24;const X=25,C=76,V=79,R=185;
+  const T=(s,x,yy,o)=>P[P.length-1].push({s,x,y:yy,...o}),D=(a,b,yy)=>P[P.length-1].push({a,b,y:yy+.7}),G=(a,b,yy)=>P[P.length-1].push({a,b,y:yy-1.2,solid:1});
+  const muat=h=>{if(y+h>283){P.push([]);y=24}};
+  const nilai=(s,x)=>{const L=s?pecah(s,R-x):[''];L.forEach((l,i)=>{if(i){y+=H;muat(0)}if(l)T(l,x,y);D(x,R,y)})};
+  const baris=(n,s)=>{muat(0);T(n,X,y);T(':',C,y);nilai(s,V);y+=H};
+  T('Banyuwangi,',122,y);if(v.tgl)T(v.tgl,122+lebar('Banyuwangi, '),y);else D(144,R,y);y+=9;
+  T('Kepada,',140,y);y+=9;
+  T('Yth.',113,y);for(const s of['Kepala Dinas Tenaga Kerja,','Transmigrasi dan Perindustrian','Jl. KH. Agus Salim No. 09','di -']){T(s,122,y);y+=5.4}
+  y+=.8;T('BANYUWANGI',136,y);P[0].push({a:136,b:136+lebar('BANYUWANGI'),y:y+.8,solid:1});y+=13;
+  T('SURAT PENGADUAN',105,y,{b:1,mid:1,z:14});y+=11;
+  T('Dengan hormat,',X,y);y+=7;T('Yang bertanda tangan di bawah ini :',35,y);y+=8;
+  baris('Nama',v.nama);baris('Jenis Kelamin',v.jk);baris('Tempat Tgl Lahir',v.ttl);
+  T('Status',X,y);T(':',C,y);let x=V;['Kawin','Duda','Janda','Belum Kawin'].forEach((s,i)=>{if(i){T('/',x,y);x+=lebar('/')}const w=lebar(s);T(s,x,y);if(v.status&&v.status!==s)G(x,x+w,y);x+=w});y+=H;
+  const kecil=(s,x,w)=>{if(s)T(s,x+w/2,y,{mid:1});D(x,x+w,y);return x+w+2};
+  T('Jumlah Keluarga',X,y);T(':',C,y);T('Istri/Suami',V,y);x=kecil(v.pasangan,V+lebar('Istri/Suami')+2,14);T('Anak',x,y);kecil(v.anak,x+lebar('Anak')+2,14);y+=H;
+  baris('Alamat Pekerja',v.alamat);baris('No. HP',v.hp);baris('Nama Perusahaan',v.pt);baris('Alamat Perusahaan',v.ptalamat);baris('No. Telp Perusahaan',v.pttelp);baris('Unit Kerja SP/SB',v.sp);baris('Keahlian/Jabatan/Bagian',v.jabatan);baris('Gaji/Upah Terakhir',v.gaji);
+  muat(0);T('Masa Kerja',X,y);T(':',C,y);x=kecil(v.thn,V,14);T('Tahun',x,y);x=kecil(v.bln,x+lebar('Tahun')+2,14);T('Bulan',x,y);y+=H;
+  muat(3*H);['Sebab-sebab Terjadinya','Perselisihan Hubungan','Industrial (PHI)'].forEach((s,i)=>T(s,X,y+i*H));T(':',C,y);
+  [1,2,3,4].forEach(n=>{muat(0);T(n+'.',V,y);nilai(v['s'+n],V+5);y+=H});
+  y+=3;muat(2*H+37);T('Dengan ini mengajukan permohonan untuk mendapatkan Penyelesaian Perselisihan',35,y);y+=H;T('Hubungan Industrial.',X,y);y+=12;
+  T('Hormat Kami,',153,y,{mid:1});y+=25;if(v.nama)T(v.nama,153,y,{mid:1});D(128,178,y);
+  return P}
+function gambar(P){return P.map((p,i)=>'<svg viewBox="0 0 210 297" role="img" aria-label="Pratinjau surat, halaman '+(i+1)+' dari '+P.length+'">'+p.map(o=>o.s!=null?`<text x="${o.x}" y="${o.y}" font-size="${(o.z||SZ)*MM}"${o.b?' font-weight="700"':''}${o.mid?' text-anchor="middle"':''}>${esc(o.s)}</text>`:`<line x1="${o.a}" x2="${o.b}" y1="${o.y}" y2="${o.y}" stroke="#000" stroke-width=".25"${o.solid?'':' stroke-dasharray=".3 1"'}/>`).join('')+'</svg>').join('')}
+function buatPDF(P){const d=new J({unit:'mm',format:'a4'});P.forEach((p,i)=>{if(i)d.addPage();d.setLineWidth(.25);for(const o of p)if(o.s!=null)d.setFont('times',o.b?'bold':'normal').setFontSize(o.z||SZ).text(o.s,o.x,o.y,{align:o.mid?'center':'left'});else{d.setLineDashPattern(o.solid?[]:[.3,1],0);d.line(o.a,o.y,o.b,o.y)}});return d}
+function teks(v){const t=s=>s||'..............';return `Banyuwangi, ${t(v.tgl)}
+
+Kepada,
+Yth. Kepala Dinas Tenaga Kerja, Transmigrasi dan Perindustrian
+Jl. KH. Agus Salim No. 09
+di - BANYUWANGI
+
+SURAT PENGADUAN
+
+Dengan hormat,
+Yang bertanda tangan di bawah ini:
+
+Nama: ${t(v.nama)}
+Jenis Kelamin: ${t(v.jk)}
+Tempat Tgl Lahir: ${t(v.ttl)}
+Status: ${t(v.status)}
+Jumlah Keluarga: Istri/Suami ${t(v.pasangan)} Anak ${t(v.anak)}
+Alamat Pekerja: ${t(v.alamat)}
+No. HP: ${t(v.hp)}
+Nama Perusahaan: ${t(v.pt)}
+Alamat Perusahaan: ${t(v.ptalamat)}
+No. Telp Perusahaan: ${t(v.pttelp)}
+Unit Kerja SP/SB: ${t(v.sp)}
+Keahlian/Jabatan/Bagian: ${t(v.jabatan)}
+Gaji/Upah Terakhir: ${t(v.gaji)}
+Masa Kerja: ${t(v.thn)} Tahun ${t(v.bln)} Bulan
+Sebab-sebab Terjadinya Perselisihan Hubungan Industrial (PHI):
+${[1,2,3,4].map(n=>n+'. '+t(v['s'+n])).join('\n')}
+
+Dengan ini mengajukan permohonan untuk mendapatkan Penyelesaian Perselisihan Hubungan Industrial.
+
+Hormat Kami,
+
+
+${t(v.nama)}`}
+let P=[];
+function segar(simpan){const d=data();P=susun(isi(d));$('lembar').innerHTML=gambar(P);
+  const k=Object.keys(wajib).filter(i=>!d[i].trim()).map(i=>wajib[i]);
+  $('sisa').textContent=(k.length?'Belum diisi: '+k.join(', ')+'.':'Semua data pokok sudah terisi.')+(P.length>1?' Isian panjang membuat surat menjadi '+P.length+' halaman.':'');
+  if(simpan)try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+const pesan=s=>{$('msg').textContent=s};
+function unduh(){
+  if(innerWidth<900)$('surat').querySelector('.act').scrollIntoView({block:'center'});
+  if(!J)return pesan('Pembuat PDF gagal dimuat. Periksa koneksi internet, lalu muat ulang halaman.');
+  try{const nama=isi(data()).nama.replace(/[^\p{L}\d ._-]/gu,''),u=URL.createObjectURL(buatPDF(P).output('blob')),a=document.createElement('a');
+    a.href=u;a.download=('Surat Pengaduan '+nama).trim()+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+    pesan('PDF dibuat. Cek folder unduhan, cetak, lalu tanda tangani.')}
+  catch(e){pesan('PDF gagal dibuat. Muat ulang halaman, lalu coba lagi.')}}
+$('pdf').onclick=$('pdf2').onclick=unduh;
+$('salin').onclick=async()=>{try{await navigator.clipboard.writeText(teks(isi(data())));pesan('Teks surat tersalin.')}catch(e){pesan('Teks tidak bisa disalin di tampilan ini.')}};
+let yakin=0;
+$('hapus').onclick=()=>{if(!yakin){yakin=1;$('hapus').textContent='Tekan lagi untuk menghapus';setTimeout(()=>{yakin=0;$('hapus').textContent='Hapus semua isian'},4000);return}
+  ids.forEach(i=>$(i).value='');segar();try{localStorage.removeItem(KEY)}catch(e){}};
+$('f').onsubmit=e=>e.preventDefault();$('f').addEventListener('input',()=>segar(1));
+const mulai=()=>{let d;const n=new Date();$('tgl').value=[n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-');
+  try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(d)ids.forEach(i=>{if(typeof d[i]==='string')$(i).value=d[i]});segar()};
+mulai();
+}
+</script>
+</body></html>
+<!-- AKHIR FILE: baris ini harus ikut tersalin -->
